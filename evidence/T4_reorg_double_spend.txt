@@ -1,0 +1,11 @@
+T4 - CHALLENGE: reorg double spend with real PoW (minority vs majority attacker)
+
+Honest chain: Alice pays Merchant 50; 3 confirmations; honest hashes spent: 35,771
+Merchant sees 3 confirmations and ships the goods.
+(A) Minority attacker mined 2 private blocks (46,577 hashes vs honest 35,771).
+    Honest node: adopted=False; rejected: not more cumulative work than current chain
+    Merchant payment confirmations: 3; Merchant balance: 50
+(B) Majority attacker mined 4 private blocks (236,348 hashes vs honest 35,771).
+    Honest node: adopted=True; accepted: reorganised chain, 3 block(s) replaced
+    Merchant payment confirmations: 0; Merchant balance: 0; Alice2 balance: 50
+    Orphaned payment re-queued in mempool? False (it is re-checked against the new chain; Alice's coins are already spent there)

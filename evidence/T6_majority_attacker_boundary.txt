@@ -1,0 +1,11 @@
+T6 - BOUNDARY: attacker hash share at and above 50 %, z = 6 confirmations
+20,000 simulated races per row, seed=2500; attacker gives up if 60 blocks behind
+
+    q   z  simulated
+ 0.40   6     0.4956
+ 0.50   6     0.9784
+ 0.51   6     0.9947
+ 0.60   6     1.0000
+
+At q >= 0.5 the attacker's chain is expected to grow at least as fast as the honest chain,
+so waiting for more confirmations no longer helps (gambler's-ruin walk with non-negative drift).

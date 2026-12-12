@@ -1,0 +1,13 @@
+T5 - CHALLENGE (statistical): double-spend success vs confirmations, minority attacker
+20,000 simulated races per row, seed=2500
+
+    q   z  simulated    exact  nakamoto  |sim-exact|
+ 0.10   1     0.1971   0.2000    0.2046       0.0028
+ 0.10   6     0.0006   0.0006    0.0002       0.0000
+ 0.30   1     0.6058   0.6000    0.6277       0.0058
+ 0.30   6     0.1540   0.1564    0.1321       0.0025
+ 0.30  10     0.0638   0.0651    0.0417       0.0014
+ 0.45   6     0.7373   0.7338    0.7661       0.0036
+
+Simulation within 0.02 of exact formula in every row: True
+Success probability falls as confirmations rise (q<0.5): True

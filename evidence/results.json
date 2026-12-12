@@ -1,0 +1,72 @@
+[
+  {
+    "id": "T1",
+    "title": "Normal use",
+    "category": "Normal use",
+    "tested": "Mine, sign, submit, confirm a legitimate payment",
+    "expected": "Tx accepted; Alice 30 / Bob 20 / Miner 100; 2 confirmations; chain valid",
+    "observed": "Tx accepted; balances {'Alice': 30, 'Bob': 20, 'Miner': 100}; 2 confirmations; full chain re-validates (valid).",
+    "passed": true,
+    "evidence": "evidence/T1_normal_use.txt"
+  },
+  {
+    "id": "T2",
+    "title": "Ledger double spend and forgery",
+    "category": "Challenges control",
+    "tested": "Same coins spent twice, overspend, replay, forged signature, edited amount",
+    "expected": "Exactly 1 of 6 accepted; Bob 50, Carol 0, Mallory 0",
+    "observed": "Only the first spend was accepted; the other 5 were rejected. Balances: Alice 0, Bob 50, Carol 0, Mallory 0.",
+    "passed": true,
+    "evidence": "evidence/T2_ledger_double_spend_and_forgery.txt"
+  },
+  {
+    "id": "T3",
+    "title": "History rewrite",
+    "category": "Challenges control",
+    "tested": "Delete a confirmed payment from block 2 of a 6-block chain",
+    "expected": "Edit detected; rewriting is only possible by redoing all later PoW; equal-work chain not adopted",
+    "observed": "(a) edit detected: 'block 2: stored hash does not match block contents (block was altered)'. (b) valid again only after 128,624 fresh hashes (~25,725/block). (c) equal-work chain NOT adopted.",
+    "passed": true,
+    "evidence": "evidence/T3_history_rewrite.txt"
+  },
+  {
+    "id": "T4",
+    "title": "Reorg double spend",
+    "category": "Challenges control",
+    "tested": "Attacker forks before the payment and mines a conflicting chain (real PoW)",
+    "expected": "Fork with LESS work rejected; fork with MORE work accepted and payment reversed",
+    "observed": "(A) 2-block private fork rejected, merchant still paid. (B) 4-block fork adopted: payment reversed (0 confirmations), Alice2 holds the 50 coins.",
+    "passed": true,
+    "evidence": "evidence/T4_reorg_double_spend.txt"
+  },
+  {
+    "id": "T5",
+    "title": "Success probability vs confirmations",
+    "category": "Challenges control",
+    "tested": "Monte Carlo of 20,000 races per (q, z); compare with closed-form results",
+    "expected": "Success falls with z for q<0.5, simulation matches exact formula (+-0.02)",
+    "observed": "q=0.10: 19.7% at z=1 -> 0.06% at z=6; q=0.30: 60.6% -> 15.4% (z=6) -> 6.4% (z=10); q=0.45, z=6: 73.7%.",
+    "passed": true,
+    "evidence": "evidence/T5_success_probability_vs_confirmations.txt"
+  },
+  {
+    "id": "T6",
+    "title": "Majority attacker boundary",
+    "category": "Boundary case",
+    "tested": "Same simulation at q = 0.40, 0.50, 0.51, 0.60 with 6 confirmations",
+    "expected": "Success jumps to ~100 % once q >= 0.5 (PoW protection fails)",
+    "observed": "z=6: q=0.40 -> 49.6%; q=0.50 -> 97.8%; q=0.51 -> 99.5%; q=0.60 -> 100.0%.",
+    "passed": true,
+    "evidence": "evidence/T6_majority_attacker_boundary.txt"
+  },
+  {
+    "id": "T7",
+    "title": "Invalid blocks rejected",
+    "category": "Failure / boundary case",
+    "tested": "Longer chains whose blocks break ledger rules (overspend, forgery, inflation, no PoW)",
+    "expected": "All 4 rejected regardless of hash power; control block accepted",
+    "observed": "4 of 4 malicious blocks rejected despite being longer; the well-formed control block was accepted.",
+    "passed": true,
+    "evidence": "evidence/T7_invalid_blocks_rejected.txt"
+  }
+]

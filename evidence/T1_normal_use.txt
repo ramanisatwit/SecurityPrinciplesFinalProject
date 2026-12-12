@@ -1,0 +1,9 @@
+T1 - NORMAL USE: Alice earns coins, pays Bob, transaction is confirmed
+
+Block 1 mined for Alice: hash=00000cb362a0b0298efcc4ca3cf179935d17b172ac94c32c5528ec595a7e8ab7  (5210 hashes tried)
+  leading zero bits required: 16; hash begins with 0x00000c...
+Alice -> Bob 20 submitted to mempool: accepted=True (ok)
+Block 2 mined by Miner, contains 1 user tx (19236 hashes tried)
+Confirmations on Alice->Bob after block 3: 2
+Balances: {'Alice': 30, 'Bob': 20, 'Miner': 100}
+Full chain re-validation from genesis: True (valid)

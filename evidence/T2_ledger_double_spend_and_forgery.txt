@@ -1,0 +1,10 @@
+T2 - CHALLENGE: naive double spend, replay, forgery, tampered amount
+
+Setup: Alice owns 50 coins (block 1).
+first spend                                accepted=True  reason: ok
+conflicting spend (same nonce)             accepted=False reason: bad nonce: expected 1, got 0 (replay or conflicting spend)
+overspend (new nonce, 0 funds left)        accepted=False reason: insufficient funds: balance 0 < amount 50
+replay of confirmed tx                     accepted=False reason: bad nonce: expected 1, got 0 (replay or conflicting spend)
+forged signature (Mallory signs as Alice)  accepted=False reason: invalid signature (authentication failed)
+amount edited after signing                accepted=False reason: invalid signature (authentication failed)
+Final balances: {'Alice': 0, 'Bob': 50, 'Carol': 0, 'Mallory': 0}
