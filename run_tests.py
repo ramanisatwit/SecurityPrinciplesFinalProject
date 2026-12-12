@@ -38,9 +38,7 @@ def result(tid, title, category, tested, expected, observed, passed, log):
                 evidence=f"evidence/{tid}_{title.lower().replace(' ', '_')}.txt")
 
 
-# --------------------------------------------------------------------------- #
 # T1  Normal use
-# --------------------------------------------------------------------------- #
 def t1_normal_use():
     log = ["T1 - NORMAL USE: Alice earns coins, pays Bob, transaction is confirmed", ""]
     alice, bob, miner = Wallet("Alice"), Wallet("Bob"), Wallet("Miner")
@@ -70,9 +68,7 @@ def t1_normal_use():
                   observed, passed, log)
 
 
-# --------------------------------------------------------------------------- #
-# T2  Ledger-level double spend / forgery / replay
-# --------------------------------------------------------------------------- #
+# T2  Ledger-level double spend
 def t2_ledger_attacks():
     log = ["T2 - CHALLENGE: naive double spend, replay, forgery, tampered amount", ""]
     alice, bob, carol, mallory = Wallet("Alice"), Wallet("Bob"), Wallet("Carol"), Wallet("Mallory")
@@ -81,8 +77,8 @@ def t2_ledger_attacks():
     log.append("Setup: Alice owns 50 coins (block 1).")
 
     tx1 = alice.sign(bob.address, 50, 0)
-    tx2 = alice.sign(carol.address, 50, 0)       # same coins, same nonce: classic double spend
-    tx3 = alice.sign(carol.address, 50, 1)       # fresh nonce but no funds left
+    tx2 = alice.sign(carol.address, 50, 0)       
+    tx3 = alice.sign(carol.address, 50, 1)       
     r = {}
     r["first spend"] = node.submit_transaction(tx1)
     r["conflicting spend (same nonce)"] = node.submit_transaction(tx2)
@@ -111,9 +107,7 @@ def t2_ledger_attacks():
                   observed, passed, log)
 
 
-# --------------------------------------------------------------------------- #
 # T3  Rewriting history
-# --------------------------------------------------------------------------- #
 def t3_history_rewrite():
     log = ["T3 - CHALLENGE: attacker deletes a confirmed payment from history", ""]
     alice, bob, miner = Wallet("Alice"), Wallet("Bob"), Wallet("Miner")
@@ -128,13 +122,11 @@ def t3_history_rewrite():
     log.append(f"Honest chain height {node.height}; payment confirmed in block 2 "
                f"({node.confirmations(tx.tx_id)} confirmations).")
 
-    # (a) edit block 2 (drop the payment) WITHOUT redoing the work
     forged = copy.deepcopy(node.chain)
     forged[2].transactions = [forged[2].transactions[0]]
     ok_a, why_a, _ = validate_chain(forged, BITS)
     log.append(f"(a) Payment removed, no re-mining -> valid={ok_a}; {why_a}")
 
-    # (b) redo the proof of work for block 2 and every block after it
     t0 = time.time()
     redo = 0
     for i in range(2, len(forged)):
@@ -146,7 +138,6 @@ def t3_history_rewrite():
     log.append(f"    Work the honest network spent on those same blocks: ~{honest_attempts:,} hashes in {honest_time:.2f}s")
     log.append(f"    Expected cost of redoing {node.height-1} blocks: ~{(node.height-1)*2**BITS:,} hashes")
 
-    # (c) is a rewritten chain of EQUAL length adopted?
     adopted, msg = node.receive_chain(forged)
     log.append(f"(c) Honest node receives the equal-length rewritten chain -> adopted={adopted}; {msg}")
     log.append(f"    Payment still confirmed on honest node: {node.confirmations(tx.tx_id)} confirmations")
@@ -161,25 +152,23 @@ def t3_history_rewrite():
                   observed, passed, log)
 
 
-# --------------------------------------------------------------------------- #
 # T4  Real reorg (double spend) with real proof of work
-# --------------------------------------------------------------------------- #
 def t4_reorg():
     log = ["T4 - CHALLENGE: reorg double spend with real PoW (minority vs majority attacker)", ""]
     alice, merchant, alice2, miner, atk_miner = (Wallet(n) for n in
                                                  ("Alice", "Merchant", "Alice2", "Miner", "AttackMiner"))
     honest = Node("honest", BITS)
-    honest.mine_block(alice.address)                     # Alice owns 50
-    snapshot = list(honest.chain)                        # the point where the attacker forks
+    honest.mine_block(alice.address)                     
+    snapshot = list(honest.chain)                        
 
     pay = alice.sign(merchant.address, 50, 0)
     honest.submit_transaction(pay)
-    h_att = sum(honest.mine_block(miner.address)[1] for _ in range(3))   # payment block + 2
+    h_att = sum(honest.mine_block(miner.address)[1] for _ in range(3))   
     conf0 = honest.confirmations(pay.tx_id)
     log.append(f"Honest chain: Alice pays Merchant 50; {conf0} confirmations; honest hashes spent: {h_att:,}")
     log.append("Merchant sees 3 confirmations and ships the goods.")
 
-    conflict = alice.sign(alice2.address, 50, 0)         # same coins -> attacker's own account
+    conflict = alice.sign(alice2.address, 50, 0)        
 
     def attack(blocks: int):
         atk = Node("attacker", BITS, chain=list(snapshot))
@@ -215,9 +204,7 @@ def t4_reorg():
                   observed, passed, log)
 
 
-# --------------------------------------------------------------------------- #
-# T5  Probability: confirmations vs attacker share (minority)
-# --------------------------------------------------------------------------- #
+# T5  Probability: confirmations vs attacker share 
 def t5_probability():
     log = ["T5 - CHALLENGE (statistical): double-spend success vs confirmations, minority attacker",
            f"20,000 simulated races per row, seed={SEED}", "",
@@ -242,9 +229,7 @@ def t5_probability():
                   observed, passed, log)
 
 
-# --------------------------------------------------------------------------- #
 # T6  Boundary: attacker at / above 50 %
-# --------------------------------------------------------------------------- #
 def t6_majority_boundary():
     log = ["T6 - BOUNDARY: attacker hash share at and above 50 %, z = 6 confirmations",
            f"20,000 simulated races per row, seed={SEED}; attacker gives up if 60 blocks behind", "",
@@ -265,9 +250,7 @@ def t6_majority_boundary():
                   observed, passed, log)
 
 
-# --------------------------------------------------------------------------- #
 # T7  What even a majority attacker cannot do
-# --------------------------------------------------------------------------- #
 def t7_invalid_blocks():
     log = ["T7 - FAILURE CASE: blocks with valid-looking PoW but illegal contents", ""]
     alice, mallory, miner = Wallet("Alice"), Wallet("Mallory"), Wallet("Miner")
@@ -309,7 +292,6 @@ def t7_invalid_blocks():
                   observed, passed, log)
 
 
-# --------------------------------------------------------------------------- #
 def make_figure():
     try:
         matplotlib = import_module("matplotlib")
