@@ -2,8 +2,8 @@ T3 - CHALLENGE: attacker deletes a confirmed payment from history
 
 Honest chain height 6; payment confirmed in block 2 (5 confirmations).
 (a) Payment removed, no re-mining -> valid=False; block 2: stored hash does not match block contents (block was altered)
-(b) Re-mined blocks 2..6: 128,624 hashes, 0.13s -> valid=True; valid
-    Work the honest network spent on those same blocks: ~208,636 hashes in 0.20s
+(b) Re-mined blocks 2..6: 298,344 hashes, 0.24s -> valid=True; valid
+    Work the honest network spent on those same blocks: ~237,873 hashes in 0.20s
     Expected cost of redoing 5 blocks: ~327,680 hashes
 (c) Honest node receives the equal-length rewritten chain -> adopted=False; rejected: not more cumulative work than current chain
     Payment still confirmed on honest node: 5 confirmations

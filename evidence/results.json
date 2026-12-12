@@ -25,7 +25,7 @@
     "category": "Challenges control",
     "tested": "Delete a confirmed payment from block 2 of a 6-block chain",
     "expected": "Edit detected; rewriting is only possible by redoing all later PoW; equal-work chain not adopted",
-    "observed": "(a) edit detected: 'block 2: stored hash does not match block contents (block was altered)'. (b) valid again only after 128,624 fresh hashes (~25,725/block). (c) equal-work chain NOT adopted.",
+    "observed": "(a) edit detected: 'block 2: stored hash does not match block contents (block was altered)'. (b) valid again only after 298,344 fresh hashes (~59,669/block). (c) equal-work chain NOT adopted.",
     "passed": true,
     "evidence": "evidence/T3_history_rewrite.txt"
   },

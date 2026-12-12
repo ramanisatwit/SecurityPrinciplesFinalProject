@@ -1,7 +1,7 @@
 T7 - FAILURE CASE: blocks with valid-looking PoW but illegal contents
 
-Mallory pays himself coins he does not have    adopted=False rejected: block 2: invalid transaction 0d080d38c5...: insufficient funds: balance 50 < amount 1000
-Forged signature spending Alice's coins        adopted=False rejected: block 2: invalid transaction 48b417987a...: invalid signature (authentication failed)
+Mallory pays himself coins he does not have    adopted=False rejected: block 2: invalid transaction 4d60a680c1...: insufficient funds: balance 50 < amount 1000
+Forged signature spending Alice's coins        adopted=False rejected: block 2: invalid transaction 178abaf20f...: invalid signature (authentication failed)
 Coinbase inflated from 50 to 1000              adopted=False rejected: block 2: invalid coinbase (reward must be 50)
 Block with no proof of work                    adopted=False rejected: block 2: insufficient proof of work
 Control: well-formed mined block               adopted=True  accepted: chain extended by 1 block(s)
