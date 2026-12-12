@@ -132,11 +132,9 @@ class Block:
         return int(self.hash, 16) < (1 << (256 - self.bits))
 
     def work(self) -> int:
-        """Expected number of hashes needed to produce this block."""
         return 1 << self.bits
 
     def mine(self) -> int:
-        """Brute-force a nonce. Returns the number of hashes tried."""
         prefix = self._prefix().encode()
         target = 1 << (256 - self.bits)
         for nonce in count():
@@ -173,7 +171,6 @@ class LedgerState:
         self.balances[tx.recipient] = self.balance(tx.recipient) + tx.amount
 
     def apply_transaction(self, tx: Transaction) -> tuple[bool, str]:
-        """Validate AND apply. Order: shape -> signature -> nonce -> funds."""
         if tx.is_coinbase:
             return False, "coinbase transaction outside the first slot of a block"
         if not is_address(tx.recipient):
@@ -222,7 +219,6 @@ def _check_block(prev: Block, blk: Block, bits: int, state: LedgerState) -> tupl
 
 def validate_chain(blocks: list[Block], bits: int = DEFAULT_BITS
                    ) -> tuple[bool, str, Optional[LedgerState]]:
-    """Fully re-validate a chain from genesis. Returns (ok, reason, final_state)."""
     if not blocks:
         return False, "empty chain", None
     g = genesis_block(bits)
@@ -297,7 +293,6 @@ class Node:
 
     # fork choice
     def receive_chain(self, candidate: list[Block]) -> tuple[bool, str]:
-        """Adopt `candidate` only if it is fully valid AND has more cumulative work."""
         ok, why, new_state = validate_chain(candidate, self.bits)
         if not ok:
             return False, f"rejected: {why}"

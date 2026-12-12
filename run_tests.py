@@ -1,13 +1,5 @@
 """
 run_tests.py - runs every test in the report and writes labelled evidence.
-
-    python run_tests.py
-
-Outputs (in ./evidence/):
-    T1_...txt ... T7_...txt   raw evidence for each test (cite these as Evidence T1..T7)
-    results.md                the test table for the report
-    results.json              same data, machine readable
-    figure1_double_spend_probability.png
 """
 import copy
 import json
